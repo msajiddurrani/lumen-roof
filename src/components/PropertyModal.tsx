@@ -44,7 +44,7 @@ export function PropertyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-overlay-in"
+      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto animate-overlay-in"
       role="presentation"
       onClick={onClose}
     >
@@ -53,9 +53,9 @@ export function PropertyModal({
         aria-modal="true"
         aria-labelledby="modal-property-title"
         onClick={(e) => e.stopPropagation()}
-        className="bg-white text-[#141b24] w-full max-w-4xl rounded-2xl overflow-hidden border border-stone-200 shadow-2xl max-h-[92vh] flex flex-col animate-modal-in"
+        className="bg-white text-[#141b24] w-full max-w-4xl rounded-t-2xl sm:rounded-2xl overflow-hidden border border-stone-200 shadow-2xl max-h-[94dvh] sm:max-h-[92vh] flex flex-col animate-modal-in"
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-stone-200 shrink-0">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-stone-200 shrink-0">
           <div className="text-xs text-stone-500">
             {property.region} · {property.style} · Built {property.yearBuilt}
           </div>
@@ -63,13 +63,13 @@ export function PropertyModal({
             type="button"
             onClick={onClose}
             aria-label="Close residence details"
-            className="p-2 rounded-lg text-stone-500 hover:text-[#141b24] hover:bg-stone-100 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 -mr-1.5 rounded-lg text-stone-500 hover:text-[#141b24] hover:bg-stone-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="overflow-y-auto p-6 sm:p-8 space-y-8">
+        <div className="overflow-y-auto overscroll-contain p-5 sm:p-8 space-y-6 sm:space-y-8">
           {/* Gallery */}
           <div>
             <div className="aspect-[16/9] rounded-xl overflow-hidden bg-stone-100 mb-3">
@@ -163,27 +163,27 @@ export function PropertyModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 border-t border-stone-200 bg-[#fafaf8] flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-5 sm:px-6 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:py-4 border-t border-stone-200 bg-[#fafaf8] grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onToggleSave(property.id)}
             aria-pressed={isSaved}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium rounded-lg border transition-all duration-200 cursor-pointer active:scale-[0.98] ${
+            className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 text-sm font-medium rounded-lg border transition-all duration-200 cursor-pointer active:scale-[0.98] ${
               isSaved
                 ? 'bg-[#141b24] text-white border-[#141b24]'
                 : 'bg-white text-[#141b24] border-stone-300 hover:border-[#141b24]'
             }`}
           >
             <Bookmark className="w-4 h-4" aria-hidden="true" />
-            <span>{isSaved ? 'Saved in Shortlist' : 'Save to Shortlist'}</span>
+            <span>{isSaved ? 'Saved' : 'Save'}</span>
           </button>
 
           <button
             type="button"
             onClick={() => onBookViewing(property.id)}
-            className="px-5 py-2.5 text-sm font-medium bg-[#141b24] text-white rounded-lg hover:bg-stone-800 transition-all duration-200 cursor-pointer active:scale-[0.98]"
+            className="min-h-[44px] px-5 py-2.5 text-sm font-medium bg-[#141b24] text-white rounded-lg hover:bg-stone-800 transition-all duration-200 cursor-pointer active:scale-[0.98]"
           >
-            Book Private Viewing
+            Book Viewing
           </button>
         </div>
       </div>

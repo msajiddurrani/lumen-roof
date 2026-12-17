@@ -72,27 +72,31 @@ export function PropertyListings({
     });
 
   return (
-    <section id="properties" className="bg-[#fafaf8] text-[#141b24] py-20 lg:py-28 border-b border-stone-200">
+    <section id="properties" className="bg-[#fafaf8] text-[#141b24] py-14 sm:py-20 lg:py-28 border-b border-stone-200">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <ScrollReveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-stone-200">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-8 sm:pb-10 border-b border-stone-200">
             <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-stone-500 mb-2.5">
+              <p className="text-xs font-mono uppercase tracking-[0.14em] text-stone-500 mb-2.5">
                 Current Portfolio
               </p>
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-[-0.028em] leading-[1.08] text-[#141b24] text-balance">
+              <h2 className="text-[28px] sm:text-4xl lg:text-[44px] font-medium tracking-[-0.028em] leading-[1.1] text-[#141b24] text-balance">
                 Architectural residences with zero utility bills
               </h2>
             </div>
-            <p className="text-[15px] leading-relaxed text-stone-600 max-w-md">
+            <p className="text-[15.5px] leading-relaxed text-stone-600 max-w-md">
               Each residence is sited for solar yield, built with a flush standing-seam array and LFP storage, and backed by a transferable 7-year energy contract.
             </p>
           </div>
         </ScrollReveal>
 
         {/* Interactive Search & Filter Controls */}
-        <div className="py-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-stone-200">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by architectural style">
+        <div className="py-5 sm:py-6 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 sm:gap-4 border-b border-stone-200">
+          <div
+            className="flex flex-nowrap xl:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-0.5 xl:pb-0"
+            role="group"
+            aria-label="Filter by architectural style"
+          >
             {STYLE_TABS.map((style) => {
               const active = filter.style === style;
               return (
@@ -100,7 +104,7 @@ export function PropertyListings({
                   key={style}
                   type="button"
                   onClick={() => setFilter((prev) => ({ ...prev, style }))}
-                  className={`px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98] ${
+                  className={`min-h-[42px] px-4 py-2 text-[14px] font-medium rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98] ${
                     active
                       ? 'bg-[#141b24] text-white shadow-xs'
                       : 'bg-stone-100 text-stone-700 hover:bg-stone-200/90 hover:text-[#141b24]'
@@ -112,10 +116,10 @@ export function PropertyListings({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative flex-1 sm:flex-initial min-w-[220px]">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="relative col-span-2 sm:flex-initial sm:min-w-[220px]">
               <Search
-                className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <label htmlFor="property-search" className="sr-only">
@@ -127,7 +131,7 @@ export function PropertyListings({
                 value={filter.search}
                 onChange={(e) => setFilter((prev) => ({ ...prev, search: e.target.value }))}
                 placeholder="Search city or region..."
-                className="w-full h-10 pl-9 pr-3 text-sm bg-white border border-stone-300 rounded-lg text-[#141b24] placeholder:text-stone-400 transition-colors focus:outline-none focus:border-[#141b24]"
+                className="w-full h-11 pl-10 pr-3.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg text-[#141b24] placeholder:text-stone-400 transition-colors focus:outline-none focus:border-[#141b24]"
               />
             </div>
 
@@ -138,7 +142,7 @@ export function PropertyListings({
               id="beds-select"
               value={filter.minBeds}
               onChange={(e) => setFilter((prev) => ({ ...prev, minBeds: Number(e.target.value) }))}
-              className="h-10 px-3 text-sm bg-white border border-stone-300 rounded-lg text-[#141b24] transition-colors focus:outline-none focus:border-[#141b24] cursor-pointer"
+              className="h-11 px-3 text-base sm:text-sm bg-white border border-stone-300 rounded-lg text-[#141b24] transition-colors focus:outline-none focus:border-[#141b24] cursor-pointer"
             >
               <option value={0}>Any Beds</option>
               <option value={3}>3+ Beds</option>
@@ -152,7 +156,7 @@ export function PropertyListings({
               id="sort-select"
               value={filter.sort}
               onChange={(e) => setFilter((prev) => ({ ...prev, sort: e.target.value as SortOption }))}
-              className="h-10 px-3 text-sm bg-white border border-stone-300 rounded-lg text-[#141b24] transition-colors focus:outline-none focus:border-[#141b24] cursor-pointer"
+              className="h-11 px-3 text-base sm:text-sm bg-white border border-stone-300 rounded-lg text-[#141b24] transition-colors focus:outline-none focus:border-[#141b24] cursor-pointer"
             >
               <option value="featured">Featured Order</option>
               <option value="price-asc">Price: Low to High</option>
@@ -264,19 +268,19 @@ export function PropertyListings({
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                       <div>
                         <div className="font-mono tabular-nums text-2xl font-medium text-[#141b24]">
                           {formatCurrency(featured.price)}
                         </div>
-                        <div className="text-xs text-[#4f6d1f] font-medium mt-0.5 tabular-nums">
+                        <div className="text-[13px] text-[#4f6d1f] font-medium mt-0.5 tabular-nums">
                           Est. {formatCurrency(featured.sevenYearSavings)} 7-year energy savings
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => onSelectProperty(featured)}
-                        className="group/btn inline-flex items-center gap-2 px-5 py-3 text-sm font-medium bg-[#141b24] text-white rounded-lg hover:bg-stone-800 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98]"
+                        className="group/btn w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-3 text-sm font-medium bg-[#141b24] text-white rounded-lg hover:bg-stone-800 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98]"
                       >
                         <span>View Residence</span>
                         <ArrowUpRight
@@ -337,7 +341,7 @@ export function PropertyListings({
                               {property.title}
                             </h3>
 
-                            <p className="text-sm text-stone-600 leading-relaxed mb-5 line-clamp-2">
+                            <p className="text-[14.5px] text-stone-600 leading-relaxed mb-5 line-clamp-2">
                               {property.headline}
                             </p>
 
@@ -352,19 +356,19 @@ export function PropertyListings({
                           </div>
                         </div>
 
-                        <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-4">
+                        <div className="px-6 pb-6 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4">
                           <div>
                             <div className="font-mono tabular-nums text-lg font-medium text-[#141b24]">
                               {formatCurrency(property.price)}
                             </div>
-                            <div className="text-xs text-[#4f6d1f] tabular-nums">
+                            <div className="text-[13px] text-[#4f6d1f] tabular-nums">
                               {formatCurrency(property.sevenYearSavings)} 7-yr offset
                             </div>
                           </div>
                           <button
                             type="button"
                             onClick={() => onSelectProperty(property)}
-                            className="px-4 py-2 text-sm font-medium bg-stone-100 text-[#141b24] rounded-lg hover:bg-[#141b24] hover:text-white transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98]"
+                            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2.5 sm:py-2 text-sm font-medium bg-stone-100 text-[#141b24] rounded-lg hover:bg-[#141b24] hover:text-white transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98]"
                           >
                             View Residence
                           </button>

@@ -89,32 +89,32 @@ export function TourAndFooter({
 
   return (
     <>
-      <section id="tour" className="bg-[#fafaf8] text-[#141b24] py-20 lg:py-28">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-12">
-          <div className="grid lg:grid-cols-12 gap-12 items-start">
+      <section id="tour" className="bg-[#fafaf8] text-[#141b24] py-14 sm:py-20 lg:py-28">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 space-y-10 sm:space-y-12">
+          <div className="grid lg:grid-cols-12 gap-8 sm:gap-12 items-start">
             {/* Advisory Offices */}
             <ScrollReveal className="lg:col-span-5">
-              <div className="space-y-8">
+              <div className="space-y-7 sm:space-y-8">
                 <div>
-                  <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-stone-500 mb-2.5">
+                  <p className="text-xs font-mono uppercase tracking-[0.14em] text-stone-500 mb-2.5">
                     Private Brokerage
                   </p>
-                  <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.028em] leading-[1.1] text-[#141b24] mb-4 text-balance">
+                  <h2 className="text-[28px] sm:text-4xl font-medium tracking-[-0.028em] leading-[1.1] text-[#141b24] mb-4 text-balance">
                     Walk the property in morning daylight or at dusk
                   </h2>
-                  <p className="text-[15px] leading-relaxed text-stone-600">
+                  <p className="text-[15.5px] leading-relaxed text-stone-600">
                     Our regional advisors lead private viewings covering site orientation, thermal envelope details, and full solar and battery performance disclosures.
                   </p>
                 </div>
 
-                <div className="border-t border-stone-200 pt-6 grid sm:grid-cols-2 gap-6">
+                <div className="border-t border-stone-200 pt-6 grid grid-cols-2 gap-5 sm:gap-6">
                   {REGIONAL_OFFICES.map((office) => (
                     <div key={office.city}>
                       <h3 className="text-sm font-semibold tracking-tight text-[#141b24] mb-1">
                         {office.city}
                       </h3>
-                      <p className="text-xs text-stone-600">{office.address}</p>
-                      <p className="text-xs font-mono tabular-nums text-stone-500 mt-1">
+                      <p className="text-[13px] sm:text-xs text-stone-600">{office.address}</p>
+                      <p className="text-[13px] sm:text-xs font-mono tabular-nums text-stone-500 mt-1">
                         {office.phone}
                       </p>
                     </div>
@@ -127,7 +127,7 @@ export function TourAndFooter({
             <ScrollReveal delayMs={100} className="lg:col-span-7">
               <div
                 ref={formCardRef}
-                className="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 lg:p-10"
+                className="bg-white border border-stone-200 rounded-2xl p-5 sm:p-8 lg:p-10"
               >
                 {submittedBooking ? (
                   <div className="py-6 space-y-5" role="status" aria-live="polite">
@@ -178,7 +178,7 @@ export function TourAndFooter({
                           }}
                           placeholder="Claire Halstead"
                           aria-invalid={!!errors.fullName}
-                          className="w-full h-11 px-3.5 text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24]"
+                          className="w-full h-12 sm:h-11 px-3.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24]"
                         />
                         {errors.fullName && <p className="text-xs text-red-600 mt-1">{errors.fullName}</p>}
                       </div>
@@ -197,7 +197,7 @@ export function TourAndFooter({
                           }}
                           placeholder="claire@halstead.co"
                           aria-invalid={!!errors.email}
-                          className="w-full h-11 px-3.5 text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24]"
+                          className="w-full h-12 sm:h-11 px-3.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24]"
                         />
                         {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email}</p>}
                       </div>
@@ -218,7 +218,7 @@ export function TourAndFooter({
                           }}
                           placeholder="(707) 555-0188"
                           aria-invalid={!!errors.phone}
-                          className="w-full h-11 px-3.5 text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24]"
+                          className="w-full h-12 sm:h-11 px-3.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24]"
                         />
                         {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}
                       </div>
@@ -232,7 +232,7 @@ export function TourAndFooter({
                           id="tour-property"
                           value={form.propertyId}
                           onChange={(e) => setForm((prev) => ({ ...prev, propertyId: e.target.value }))}
-                          className="w-full h-11 px-3.5 text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24] cursor-pointer"
+                          className="w-full h-12 sm:h-11 px-3.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24] cursor-pointer"
                         >
                           {listings.map((item) => (
                             <option key={item.id} value={item.id}>
@@ -255,7 +255,7 @@ export function TourAndFooter({
                               key={win}
                               type="button"
                               onClick={() => setForm((prev) => ({ ...prev, viewingWindow: win }))}
-                              className={`px-3 py-2.5 text-xs font-medium rounded-lg border transition-all duration-200 cursor-pointer active:scale-[0.98] ${
+                              className={`min-h-[44px] px-3 py-2.5 text-[13.5px] sm:text-xs font-medium rounded-lg border transition-all duration-200 cursor-pointer active:scale-[0.98] ${
                                 active
                                   ? 'bg-[#141b24] text-white border-[#141b24]'
                                   : 'bg-stone-50 text-stone-700 border-stone-200 hover:border-stone-400'
@@ -278,17 +278,17 @@ export function TourAndFooter({
                         value={form.notes}
                         onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
                         placeholder="Questions on EV capacity, financing, or architectural disclosures..."
-                        className="w-full p-3.5 text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24]"
+                        className="w-full p-3.5 text-base sm:text-sm bg-white border border-stone-300 rounded-lg transition-colors focus:outline-none focus:border-[#141b24]"
                       />
                     </div>
 
                     <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <p className="text-xs text-stone-500">
+                      <p className="text-[13px] sm:text-xs text-stone-500">
                         Direct advisory response within 4 business hours.
                       </p>
                       <button
                         type="submit"
-                        className="px-6 py-3 text-sm font-medium bg-[#141b24] text-white rounded-lg hover:bg-stone-800 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98]"
+                        className="w-full sm:w-auto min-h-[48px] px-6 py-3 text-sm font-medium bg-[#141b24] text-white rounded-lg hover:bg-stone-800 transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98]"
                       >
                         Request Private Tour
                       </button>
@@ -310,7 +310,7 @@ export function TourAndFooter({
         </div>
       </section>
 
-      <footer className="bg-[#0f1723] text-white border-t border-white/10 py-14">
+      <footer className="bg-[#0f1723] text-white border-t border-white/10 pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] sm:py-14">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div className="flex items-start gap-3">
             <svg viewBox="0 0 40 40" className="w-7 h-7 shrink-0 mt-0.5" aria-hidden="true">

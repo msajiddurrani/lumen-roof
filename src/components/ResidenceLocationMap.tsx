@@ -399,10 +399,10 @@ export function ResidenceLocationMap({
           </h3>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-2">
           {/* Availability Filter */}
           <div
-            className="inline-flex items-center p-1 rounded-lg bg-stone-100 border border-stone-200"
+            className="grid grid-cols-3 sm:inline-flex items-center p-1 rounded-lg bg-stone-100 border border-stone-200"
             role="group"
             aria-label="Filter residences by availability"
           >
@@ -423,7 +423,7 @@ export function ResidenceLocationMap({
                     setSelectedPinId(null);
                     setAvailabilityFilter(opt.value);
                   }}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[36px] sm:min-h-0 px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-200 whitespace-nowrap cursor-pointer ${
                     active
                       ? 'bg-[#141b24] text-white'
                       : 'text-stone-700 hover:text-[#141b24]'
@@ -437,7 +437,7 @@ export function ResidenceLocationMap({
 
           {/* Region Camera Jump */}
           <div
-            className="flex flex-wrap items-center gap-1.5"
+            className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0"
             role="group"
             aria-label="Filter by region"
           >
@@ -452,7 +452,7 @@ export function ResidenceLocationMap({
                     setSelectedPinId(null);
                     setRegionFilter(reg.value);
                   }}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-all duration-200 whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[36px] sm:min-h-0 px-3 sm:px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-[#e8f2c8] text-[#283a0b] border-[#8bb43c]'
                       : 'bg-white text-stone-600 border-stone-200 hover:border-stone-400 hover:text-[#141b24]'
@@ -469,7 +469,7 @@ export function ResidenceLocationMap({
       {/* Explicit-Height Map / Regional Directory Canvas */}
       <div
         data-testid="residence-location-map"
-        className="relative w-full h-[380px] sm:h-[420px] bg-[#f5f5f2]"
+        className="relative w-full min-h-[340px] max-h-[460px] sm:h-[420px] sm:max-h-none bg-[#f5f5f2] overflow-y-auto"
       >
         {apiKey ? (
           <APIProvider apiKey={apiKey} language="en" region="US" libraries={['marker']}>

@@ -102,8 +102,10 @@ export function HeroFog({
 
     const size = () => {
       if (!gl || !cv) return;
-      const w = Math.round(Math.min(window.innerWidth, 960));
-      const h = Math.round((w * window.innerHeight) / window.innerWidth);
+      const isMobile = window.innerWidth <= 820;
+      const maxW = isMobile ? Math.min(window.innerWidth * 0.62, 460) : Math.min(window.innerWidth, 960);
+      const w = Math.max(180, Math.round(maxW));
+      const h = Math.max(180, Math.round((w * window.innerHeight) / window.innerWidth));
       if (cv.width !== w || cv.height !== h) {
         cv.width = w;
         cv.height = h;

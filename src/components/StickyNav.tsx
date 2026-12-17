@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Bookmark, Menu, X } from 'lucide-react';
 import { NAV_SECTIONS, navigateToSection, type SectionId } from '../utils/scroll';
 
 interface StickyNavProps {
@@ -33,8 +33,8 @@ export function StickyNav({
       }`}
       aria-hidden={!visible}
     >
-      <div className="bg-[#fafaf8]/92 backdrop-blur-md border-b border-stone-200/90 text-[#141b24]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+      <div className="bg-[#fafaf8]/95 backdrop-blur-md border-b border-stone-200/90 text-[#141b24]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-8 h-14 sm:h-15 flex items-center justify-between gap-3">
           <a
             href="#top"
             tabIndex={visible ? 0 : -1}
@@ -94,7 +94,7 @@ export function StickyNav({
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               tabIndex={visible ? 0 : -1}
@@ -110,7 +110,7 @@ export function StickyNav({
                 setMobileMenuOpen(false);
                 onScheduleTour();
               }}
-              className="px-4 py-1.5 text-[13.5px] font-medium bg-[#141b24] text-white rounded-full hover:bg-stone-800 transition-colors whitespace-nowrap cursor-pointer"
+              className="h-9 px-3.5 sm:px-4 text-[13.5px] font-medium bg-[#141b24] text-white rounded-full hover:bg-stone-800 transition-colors whitespace-nowrap cursor-pointer active:scale-[0.97]"
             >
               Schedule Tour
             </button>
@@ -120,7 +120,7 @@ export function StickyNav({
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle section menu"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-1.5 rounded-lg border border-stone-200 text-[#141b24] hover:bg-stone-100 cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-stone-200 text-[#141b24] hover:bg-stone-100 cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -131,7 +131,7 @@ export function StickyNav({
         {mobileMenuOpen && visible && (
           <nav
             aria-label="Mobile section navigation"
-            className="md:hidden border-t border-stone-200 bg-[#fafaf8] px-5 py-3"
+            className="md:hidden border-t border-stone-200 bg-[#fafaf8] px-4 py-3.5 space-y-2.5 animate-overlay-in"
           >
             <ul className="grid grid-cols-2 gap-2">
               {NAV_SECTIONS.map((item) => {
@@ -144,10 +144,10 @@ export function StickyNav({
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`block px-3 py-2 rounded-lg text-sm font-medium ${
+                      className={`flex items-center min-h-[44px] px-3.5 py-2.5 rounded-xl text-[14.5px] font-medium transition-colors ${
                         active
                           ? 'bg-[#141b24] text-white'
-                          : 'bg-stone-100 text-[#141b24]'
+                          : 'bg-stone-100 text-[#141b24] active:bg-stone-200'
                       }`}
                     >
                       {item.label}
@@ -156,6 +156,22 @@ export function StickyNav({
                 );
               })}
             </ul>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenSaved();
+              }}
+              className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-white border border-stone-200 text-[14px] font-medium text-[#141b24] flex items-center justify-between cursor-pointer active:bg-stone-100"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Bookmark className="w-4 h-4 text-[#4f6d1f]" aria-hidden="true" />
+                <span>Saved Residences</span>
+              </span>
+              <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 tabular-nums">
+                {savedCount}
+              </span>
+            </button>
           </nav>
         )}
       </div>

@@ -39,6 +39,10 @@ export function ArchitectureSection() {
       const frame = frameRef.current;
       const img = imgRef.current;
       if (!frame || !img) return;
+      if (window.innerWidth < 768) {
+        img.style.transform = 'none';
+        return;
+      }
       const rect = frame.getBoundingClientRect();
       if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
       const offset = computeSectionParallax(rect.top, rect.height, window.innerHeight, 26);
@@ -60,13 +64,13 @@ export function ArchitectureSection() {
   }, []);
 
   return (
-    <section id="architecture" className="bg-white text-[#141b24] py-20 lg:py-28 border-b border-stone-200">
+    <section id="architecture" className="bg-white text-[#141b24] py-14 sm:py-20 lg:py-28 border-b border-stone-200">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+        <div className="grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-stretch">
           <ScrollReveal variant="scale" className="lg:col-span-7 flex">
             <div
               ref={frameRef}
-              className="relative rounded-2xl overflow-hidden bg-stone-100 min-h-[340px] w-full"
+              className="relative rounded-2xl overflow-hidden bg-stone-100 aspect-[4/3] sm:aspect-auto sm:min-h-[340px] w-full"
             >
               <img
                 ref={imgRef}
@@ -81,10 +85,10 @@ export function ArchitectureSection() {
           <div className="lg:col-span-5 flex flex-col justify-between">
             <ScrollReveal>
               <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-stone-500 mb-2.5">
+                <p className="text-xs font-mono uppercase tracking-[0.14em] text-stone-500 mb-2.5">
                   Building Standard
                 </p>
-                <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.028em] leading-[1.1] text-[#141b24] mb-8 text-balance">
+                <h2 className="text-[28px] sm:text-4xl font-medium tracking-[-0.028em] leading-[1.1] text-[#141b24] mb-6 sm:mb-8 text-balance">
                   Built as one thermal and solar system
                 </h2>
               </div>
@@ -94,13 +98,13 @@ export function ArchitectureSection() {
               {STANDARDS.map((item, idx) => (
                 <ScrollReveal key={item.num} delayMs={idx * 80}>
                   <div className="group py-5 transition-colors duration-200">
-                    <h3 className="text-lg font-medium text-[#141b24] mb-1.5 flex items-baseline">
+                    <h3 className="text-[17px] sm:text-lg font-medium text-[#141b24] mb-1.5 flex items-baseline">
                       <span className="font-mono text-sm text-stone-400 group-hover:text-[#4f6d1f] transition-colors mr-2.5">
                         {item.num}
                       </span>
                       <span>{item.title}</span>
                     </h3>
-                    <p className="text-sm leading-relaxed text-stone-600">{item.body}</p>
+                    <p className="text-[15px] sm:text-sm leading-relaxed text-stone-600">{item.body}</p>
                   </div>
                 </ScrollReveal>
               ))}
@@ -110,17 +114,19 @@ export function ArchitectureSection() {
 
         {/* Full-Width 4-Column Performance Strip */}
         <ScrollReveal delayMs={80}>
-          <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 border border-stone-200 rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-stone-200 bg-[#fafaf8] overflow-hidden">
-            {PERFORMANCE_METRICS.map((m) => (
+          <div className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 border border-stone-200 rounded-2xl bg-[#fafaf8] overflow-hidden">
+            {PERFORMANCE_METRICS.map((m, idx) => (
               <div
                 key={m.label}
-                className="p-6 sm:p-7 transition-colors duration-200 hover:bg-white"
+                className={`p-5 sm:p-7 transition-colors duration-200 hover:bg-white ${
+                  idx % 2 === 1 ? 'border-l border-stone-200' : ''
+                } ${idx >= 2 ? 'border-t border-stone-200 lg:border-t-0 lg:border-l' : ''}`}
               >
-                <div className="font-mono tabular-nums text-3xl sm:text-4xl font-medium tracking-tight text-[#141b24] mb-2">
+                <div className="font-mono tabular-nums text-2xl sm:text-4xl font-medium tracking-tight text-[#141b24] mb-1.5 sm:mb-2">
                   {m.value}
                 </div>
-                <div className="text-sm font-medium text-[#141b24] mb-1">{m.label}</div>
-                <div className="text-xs text-stone-500">{m.sub}</div>
+                <div className="text-[13.5px] sm:text-sm font-medium text-[#141b24] mb-1">{m.label}</div>
+                <div className="text-xs leading-snug text-stone-500">{m.sub}</div>
               </div>
             ))}
           </div>

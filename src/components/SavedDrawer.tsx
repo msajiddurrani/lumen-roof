@@ -47,9 +47,9 @@ export function SavedDrawer({
         aria-modal="true"
         aria-label="Saved Residences Shortlist"
         onClick={(e) => e.stopPropagation()}
-        className="bg-white text-[#141b24] w-full max-w-md h-full flex flex-col border-l border-stone-200 shadow-2xl animate-drawer-in"
+        className="bg-white text-[#141b24] w-full max-w-md h-dvh flex flex-col border-l border-stone-200 shadow-2xl animate-drawer-in"
       >
-        <div className="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
+        <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-stone-200 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-medium">Saved Residences</h2>
             <p className="text-xs text-stone-500 tabular-nums">
@@ -60,13 +60,13 @@ export function SavedDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close saved residences drawer"
-            className="p-2 rounded-lg text-stone-500 hover:text-[#141b24] hover:bg-stone-100 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 -mr-1.5 rounded-lg text-stone-500 hover:text-[#141b24] hover:bg-stone-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 sm:p-6 space-y-4">
           {savedProperties.length === 0 ? (
             <div className="text-center py-14 px-4 border border-dashed border-stone-300 rounded-xl">
               <p className="text-sm font-medium text-[#141b24] mb-1">Your shortlist is empty</p>
@@ -122,14 +122,14 @@ export function SavedDrawer({
           )}
         </div>
 
-        <div className="p-6 border-t border-stone-200 bg-[#fafaf8]">
+        <div className="px-5 sm:px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-6 border-t border-stone-200 bg-[#fafaf8]">
           <button
             type="button"
             onClick={() => {
               onClose();
               onBookTour(savedProperties[0]?.id);
             }}
-            className="w-full py-3 text-sm font-medium bg-[#141b24] text-white rounded-lg hover:bg-stone-800 transition-all duration-200 cursor-pointer active:scale-[0.98]"
+            className="w-full min-h-[46px] py-3 text-sm font-medium bg-[#141b24] text-white rounded-lg hover:bg-stone-800 transition-all duration-200 cursor-pointer active:scale-[0.98]"
           >
             {savedProperties.length > 0 ? 'Schedule Viewing for Shortlist' : 'Schedule Advisory Call'}
           </button>
